@@ -1240,10 +1240,10 @@
     "@typescript-eslint/scope-manager" "^8.46.1"
     "@typescript-eslint/utils" "^8.46.1"
 
-"@zaiusinc/app-forms-schema@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@zaiusinc/app-forms-schema/-/app-forms-schema-2.0.0.tgz#bd62f73e9a52dd793cef276262ba0ea226020880"
-  integrity sha512-D46NoRllSVPOvK8g3dSDxDNynlyM1VA0ibRJQVnkUHQOSx0Z9y1ttbI236XqySEPuhgX/4noSZWaPoqkf6vCAw==
+"@zaiusinc/app-forms-schema@^2.1.0":
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/@zaiusinc/app-forms-schema/-/app-forms-schema-2.1.0.tgz#7ba570a066cb4b57b84b97d10fe50c7eb0d5fdab"
+  integrity sha512-PTP7zMH2F6t2YohGBSdVPG1roUCgmtCdmXYnCV9T7Mfk2Tp+3F8guLwit7SFpSrCuLfAzfL0IBX75mVF4mIsRg==
   dependencies:
     ajv "^8.17.1"
 
