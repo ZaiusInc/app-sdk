@@ -426,10 +426,15 @@ describe('validateApp', () => {
     expect(validateLiquidExtensions).toBeCalledWith(runtime);
     expect(validateLifecycle).toBeCalledWith(runtime);
     expect(validateChannel).toBeCalledWith(runtime);
-    expect((validateSchemaObject as jest.Mock).mock.calls).toEqual([
-      [runtime, schemaObjects['schema/my_app_coupons.yml'], 'schema/my_app_coupons.yml', ['events', 'customers']],
-      [runtime, schemaObjects['schema/events.yml'], 'schema/events.yml', ['events', 'customers']]
-    ]);
+    // glob doesn't promise an order for the schema files.
+    const schemaCalls = (validateSchemaObject as jest.Mock).mock.calls;
+    expect(schemaCalls).toHaveLength(2);
+    expect(schemaCalls).toEqual(
+      expect.arrayContaining([
+        [runtime, schemaObjects['schema/my_app_coupons.yml'], 'schema/my_app_coupons.yml', ['events', 'customers']],
+        [runtime, schemaObjects['schema/events.yml'], 'schema/events.yml', ['events', 'customers']]
+      ])
+    );
     expect(validateAssets).toBeCalledWith(runtime);
     expect(validateSettingsDataSources).toBeCalledWith(runtime);
     expect(validateDestinations).toBeCalledWith(runtime);

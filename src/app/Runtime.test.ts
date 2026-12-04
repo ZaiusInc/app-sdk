@@ -349,10 +349,14 @@ describe('Runtime', () => {
       const yamlLoadFn = jest.spyOn(jsYaml, 'load').mockImplementation((data) => JSON.parse(data));
 
       const result = runtime.getSchemaObjects();
-      expect(readFileSyncFn.mock.calls).toEqual([
-        ['/tmp/foo/schema/my_app_coupons.yaml', 'utf8'],
-        ['/tmp/foo/schema/events.yml', 'utf8']
-      ]);
+      // glob doesn't promise an order.
+      expect(readFileSyncFn.mock.calls).toHaveLength(2);
+      expect(readFileSyncFn.mock.calls).toEqual(
+        expect.arrayContaining([
+          ['/tmp/foo/schema/my_app_coupons.yaml', 'utf8'],
+          ['/tmp/foo/schema/events.yml', 'utf8']
+        ])
+      );
       expect(result).toEqual(schemaObjects);
 
       readFileSyncFn.mockRestore();
